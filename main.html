@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Portfolio</title>
+</head>
+<body>
+    
+<header>
+
+    <div class="logo">
+        <img src="img/logo.png" alt="Logo" class="logoimg">
+            <h1>
+                 Your Portfolio for anything 
+             </h1>
+    </div>
+
+    
+
+    <button id="delete-all-btn" class="delete-all-btn">Delete All Projects</button>
+    <button id="contact-btn" class="contact-btn">Send Feedback</button>
+
+
+</header>
+<main>
+    <div class="portfolio-container">
+        <div class="projects-list" id="projects-list">
+            <!-- Projects will be added here -->
+        </div>
+        <button id="add-project-btn" class="add-project-btn">
+            <img src="img/plus.png" alt="Add Project">
+        </button>
+    </div>
+
+    <!-- Modal for adding project (ОДИН РАЗ) -->
+    <div id="add-project-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Add New Project</h2>
+            <form id="add-project-form">
+
+                <label for="project-name">Project Name:</label>
+                <input type="text" id="project-name" name="project-name" required placeholder="Enter project name">
+
+                <label for="project-description">Description:</label>
+                <textarea id="project-description" name="project-description" required placeholder="Enter project description"></textarea>
+
+                <label for="project-link">GitHub Link:</label>
+                <input type="url" id="project-link" name="project-link" required placeholder="Enter GitHub link">
+                
+                <!-- Поле выбора файла -->
+                <label for="project-image-upload">Project Image (optional):</label>
+                <input type="file" id="project-image-upload" name="project-image-upload" accept="image/*">
+
+                <button type="submit">Save</button>
+                
+            </form>
+        </div>
+    </div>
+
+    <!-- НОВОЕ: Модальное окно подтверждения удаления -->
+    <div id="delete-confirmation-modal" class="modal">
+        <div class="modal-content">
+            <span class="close delete-close">&times;</span>
+            <h3>Are you sure?</h3>
+            <p>You are about to delete this project. This action cannot be undone.</p>
+            <button class="confirm-delete">Delete</button>
+            <button class="cancel-delete">Cancel</button>
+        </div>
+    </div>
+
+    <!-- Modal for viewing image -->
+    <div id="image-modal" class="modal">
+        <div class="modal-content image-modal-content">
+            <!-- Контент будет динамически заполнен скриптом, но нам нужен закрывающий тег здесь -->
+            <span class="close">&times;</span>
+            <!-- IMG и DETAILS будут вставлены JS -->
+        </div>
+    </div>
+
+
+</main>
+<footer>
+    <div class="footer-content">
+        <div class="footer-left">
+            &copy; 2026 Your Portfolio. All rights reserved.
+        </div>
+        <button id="logout-btn" class="logout-btn">Logout</button>
+    </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
